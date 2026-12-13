@@ -1,0 +1,157 @@
+// Project content. Edit text here; the page renders from these lists.
+// "why", problem, decisions and outcome are drafts written from each README. Review before sharing.
+const GH = "https://github.com/AbdulMuhaiminKhan/";
+const CATS = {evals:"LLM & evals", agents:"Agents & tools", apps:"Full-stack & cloud", early:"Early work"};
+const FEATURED = "klausel-accel-berlin";
+// Real repo data from GitHub (re-scanned 7 Dec 2026). "why", problem, decisions and outcome are DRAFTS written from each README.
+const REPOS = [
+ {name:"klausel-accel-berlin", title:"Klausel", cats:["evals","apps"], lang:"TypeScript", pushed:"2026-12-03", homepage:"https://klausel.vercel.app", topics:["legal-tech","german-law","llm","nemotron","nextjs","hackathon"],
+  desc:"Flags likely invalid clauses in German rental, job and subscription contracts. Quotes the clause, cites the law, redrafts it fairly and writes the letter.",
+  why:"Reads German leases and job contracts, flags clauses courts have already struck down, cites the law and writes the letter asking for a fix. Built in one day.",
+  problem:"Every year people move to Germany and, in their first weeks, sign a lease, a job contract and a phone contract they can't fully read. Many leases still contain clauses courts struck down years ago, and people pay for them because they don't know.",
+  decisions:["Deterministic code does what a model shouldn't: masking IBANs and phone numbers before any model call, splitting the contract into clauses, and dropping any flag whose quote isn't literally in the clause.","Clauses are checked against 45 sourced red-flag rules, each with “do not flag” counter-examples.","The verdict is computed from the verified points, not written by the model."],
+  outcome:"The same Nemotron model scores F1 0.38 when asked directly and 1.00 inside Klausel on 30 labelled contracts, at $0.0027 a contract. On real clauses labelled by German courts it caught 13 of 17 invalid ones and wrongly flagged 2 of 8 valid ones.",
+  tools:["Next.js","TypeScript","Nemotron","Eval harness"],
+  viz:{t:"bars",cap:"F1 on 30 labelled contracts",b:[["Nemotron, asked directly",0,38,"0.38"],["Opus 5.5, asked directly",0,96,"0.96"],["Klausel on Nemotron",0,100,"1.00",1]],note:"same model, different pipeline: the pipeline is the product"}},
+
+ {name:"bvg-late-note", title:"BVG Late Note", cats:["apps"], lang:"Python", pushed:"2026-12-07", homepage:"https://ca-latenote.salmonstone-48436ce7.swedencentral.azurecontainerapps.io", topics:["azure","fastapi","postgresql","mqtt","kubernetes","berlin"], size:"wide",
+  desc:"Real Berlin transport delays, turned into a note you can show. FastAPI + PostgreSQL on Azure Container Apps, with an MQTT pipeline on a private VM.",
+  why:"Records every departure and delay at 7 Berlin stops every 2 minutes, so “my U8 was 12 minutes late” comes with a link anyone can check.",
+  problem:"A late train is easy to claim and hard to prove. And the public BVG API allows only about 100 requests a minute, so an app that calls it per user falls over.",
+  decisions:["Users never call BVG. Scheduled collectors do, and the web app only reads PostgreSQL, so 10 or 10,000 users put the same load on BVG.","A second, IoT-style path: a virtual sensor on a private VM publishes departures over MQTT to Mosquitto. Both paths write idempotently, so running both is safe.","Secrets live in Azure Key Vault behind managed identities, and the VM has no public IP."],
+  outcome:"Live on Azure Container Apps for €0 a month, with every resource inside a free offer. Tests run on every push, and the same image runs on Docker Compose and Kubernetes.",
+  tools:["Python","FastAPI","PostgreSQL","Azure","MQTT","Docker","Kubernetes","GitHub Actions"],
+  viz:{t:"term",l:["collector · 7 stops · every 2 min","U8 · +12 min · recorded","→ late note with a link anyone can check","running cost: €0 / month"]}},
+
+ {name:"smart-speaking", title:"SmartSpeaking", cats:["apps","agents"], lang:"Python", pushed:"2026-11-14", stars:1, topics:["whisper","mediapipe","ollama","fastapi","react","privacy"],
+  desc:"Free, private AI public-speaking coach. Record a talk and get pace, filler-word, voice, eye-contact and posture feedback with drills.",
+  why:"A public-speaking coach that runs entirely on your own machine. Record a talk and get timestamped feedback on pace, filler words, eye contact and posture.",
+  problem:"Practising a talk alone gives you no feedback, and not everyone wants to send video of themselves to a cloud service.",
+  decisions:["Everything runs locally on open-source models (Whisper, MediaPipe, Ollama), so no recording, transcript or metric leaves the machine.","Every issue gets a timestamp that jumps the video, plus a concrete practice drill.","A live mode tracks face, hands and posture in the browser while you speak."],
+  outcome:"A full report: category scores, top three fixes, pace, pitch and eye-contact charts, a mistakes timeline, a highlighted transcript and a PDF export.",
+  tools:["Python","FastAPI","React","Ollama","Whisper","MediaPipe","Docker"],
+  viz:{t:"term",l:["recording · analysing","pace · fillers · pauses","eye contact · posture","→ top 3 fixes, with drills"]}},
+
+ {name:"Agentic-Code-Reviewer", cats:["agents","evals"], lang:"Python", pushed:"2026-10-21", topics:["ai-agents","code-review","langgraph","security","streamlit"], size:"wide",
+  desc:"Multi-agent PR reviewer (LangGraph + local Ollama, $0) evaluated on 79 real vulnerabilities from GitHub Security Advisories.",
+  why:"A $0 multi-agent PR reviewer backtested on real CVEs. It caught 7 of 7 planted bugs and 4 of 39 real ones, and the write-up says so.",
+  problem:"AI code reviewers are usually shown off on toy bugs. Does one actually catch real, published vulnerabilities?",
+  decisions:["Specialist agents for security, error handling and test coverage, fanned out per file, with tools to read callers and related tests at the PR commit.","Backtested on 79 real CVEs from GitHub Security Advisories, with a frozen test set, patched-code controls and human labels.","Runs on a local 7B model, so the whole thing costs $0."],
+  outcome:"7 of 7 planted bugs on the demo repo, but 4 of 39 real application CVEs. Shown the fix being removed it catches 11 of 40 Django CVEs, so the model's judgement is the bottleneck, not the pipeline.",
+  extra:[{name:"acr-demo-shop", label:"live demo PRs", desc:"An intentionally vulnerable demo shop whose pull requests are reviewed by the Agentic Code Reviewer.", href:GH+"acr-demo-shop/pulls", link:"See the reviewed PRs"}],
+  tools:["Python","LangGraph","Ollama","Streamlit","Eval harness"],
+  viz:{t:"bars",cap:"vulnerabilities caught by a local 7B model",b:[["planted bugs",0,100,"7 / 7",1],["real app CVEs",0,10.3,"4 / 39"],["Django CVEs",0,10,"1–4 / 40"]],note:"the model's judgement is the bottleneck"}},
+
+ {name:"github-mcp", cats:["agents","evals"], lang:"Python", pushed:"2026-10-08", homepage:"https://abdulmuhaiminkhan.github.io/github-mcp/", topics:["mcp","model-context-protocol","tool-use","benchmark","ollama"], size:"tall",
+  desc:"Read-only GitHub MCP server + a tool-selection benchmark: 63% → 95% on a local 7B model, with an ablation of where the gain came from.",
+  why:"Took a local 7B model from 63% to 95% at picking the right tool, and the ablation shows most of the gain came from input handling, not wording.",
+  problem:"An MCP server is only useful if the model picks the right tool with the right arguments. Most people rewrite tool descriptions and hope.",
+  decisions:["A read-only GitHub MCP server plus a benchmark that scores both the tool and its arguments.","Two small repos, mcp-bench-app and mcp-bench-lib, as fixed targets so results are repeatable.","An ablation to find which change actually moved the score."],
+  outcome:"63% to 95%, and 60% to 90% on held-out questions. Accepting bare repo names gave +17 points, one parameter sentence +8, and rewording the descriptions only +7.",
+  extra:[{name:"mcp-bench-app", label:"benchmark target", desc:"A small Flask task tracker used as a fixed test repo.", href:GH+"mcp-bench-app", link:"Open"},{name:"mcp-bench-lib", label:"benchmark target", desc:"A small TypeScript HTTP client used as a second test repo.", href:GH+"mcp-bench-lib", link:"Open"}],
+  tools:["Python","MCP","Ollama","Docker","Eval harness"],
+  viz:{t:"bars",cap:"right tool, right arguments",b:[["v1 descriptions",0,63,"63%"],["v2 descriptions",0,95,"95%",1],["held-out, v1",0,60,"60%"],["held-out, v2",0,90,"90%",1]],note:"+17 of the 32 points came from accepting bare repo names"}},
+
+ {name:"rag-eval-harness", cats:["evals"], lang:"Python", pushed:"2026-10-14", topics:["rag","llm-as-a-judge","bm25","reranking","kubernetes"], size:"wide",
+  desc:"RAG over the Kubernetes docs with an evaluation harness: 24-config ablation, bootstrap CIs, calibrated LLM judge, CI regression gate.",
+  why:"Compared 24 retrieval setups on 186 questions about the Kubernetes docs. A reranker took top-5 evidence recall from 58.2% to 78.7%.",
+  problem:"Most RAG demos never measure whether retrieval found the right evidence, or whether the answer actually follows from it.",
+  decisions:["24 retrieval setups compared on 186 reviewed questions, with paired bootstrap confidence intervals.","Found the answering model judged its own answers no better than chance, so grading moved to an independent judge chosen by calibration.","A CI gate blocks any change that makes retrieval worse."],
+  outcome:"Hybrid search plus a reranker found the evidence in the top 5 for 78.7% of questions, against 58.2% for plain embeddings. Answers were 93% faithful, and all 15 unanswerable questions were declined.",
+  tools:["Python","Ollama","BM25","GitHub Actions","Eval harness"],
+  viz:{t:"bars",cap:"evidence found in the top 5",b:[["embeddings only",0,58.2,"58.2%"],["hybrid + reranker",0,78.7,"78.7%",1]],note:"the reranker beat every other change"}},
+
+ {name:"privacy-first-llm-eval", cats:["evals"], lang:"Python", pushed:"2026-10-07", homepage:"https://abdulmuhaiminkhan.github.io/privacy-first-llm-eval/", topics:["llm-evaluation","local-llm","calibration","structured-output","privacy"],
+  desc:"Does forcing JSON make small local LLMs worse? Controlled offline experiment: 540 answers, 3 models, calibration and latency analysis.",
+  why:"Tests whether forcing JSON makes small local models worse, fully offline. It didn't, and their confidence scores behaved like a switch, not a probability.",
+  problem:"Does forcing JSON output make small local models less accurate, and do they know when they're wrong?",
+  decisions:["The same 60 questions, 3 models and 3 output modes, run fully offline.","Caught a prompt-cache artifact that made JSON look 18% faster, and added per-request IDs so no mode can reuse another's cache.","Measured calibration, not just accuracy."],
+  outcome:"No accuracy cost from JSON (+1.1 pp, 95% CI −1.1 to +3.3). Confidence acted like a switch: 475 of 540 answers said exactly 1.0, with AUROC 0.58.",
+  tools:["Python","Ollama","Pydantic","Streamlit","Eval harness"],
+  viz:{t:"bars",cap:"answers that reported confidence exactly 1.0",b:[["of 540 answers",0,88,"475",1]],note:"AUROC 0.58: confidence barely separates right from wrong"}},
+
+ {name:"text2sql-clarification-engine", cats:["evals","agents"], lang:"Python", pushed:"2026-09-30", topics:["text-to-sql","pydantic","mysql","groq","docker"], size:"wide",
+  desc:"Text-to-SQL with an LLM clarification engine: asks targeted questions when a query is ambiguous instead of guessing.",
+  why:"Asks what you mean before it writes SQL. On ambiguous questions it got 90% right, where a model that always guesses got 20 to 50%.",
+  problem:"Ask a database “who is our best member?” and a text-to-SQL model quietly guesses what “best” means.",
+  decisions:["The LLM decides whether a question is ready or needs clarification, and asks at most 2 questions with 2 to 4 concrete options.","Every reply is parsed into a Pydantic model and sent back with the validation error if it fails.","A read-only guard lets only a single SELECT run."],
+  outcome:"90% correct on ambiguous questions, against 20 to 50% for a model that always guesses, and it never asked a question when none was needed.",
+  tools:["Python","Pydantic","SQLAlchemy","MySQL","Docker","Groq","Eval harness"],
+  viz:{t:"bars",cap:"ambiguous questions answered correctly",b:[["always guesses",20,50,"20–50%"],["asks first",0,90,"90%",1]],note:"and it never asked when it didn't need to"}},
+
+ {name:"fridge-graveyard", title:"The Fridge Graveyard", cats:["apps"], lang:"HTML", pushed:"2026-11-14", topics:["react","fastapi","sqlite","receipt-scanner","pytest"],
+  desc:"Rescue your groceries before they become a cold case. A food-waste app for students and shared flats.",
+  why:"A food-waste app built by a team of four, with me as project manager. It tracks what's about to expire and ranks recipes that rescue it.",
+  problem:"Students and shared flats throw away food they forgot they had.",
+  decisions:["Led a team of four as project manager.","React and Tailwind in front, FastAPI and SQLite behind, tested with pytest.","Receipt photos are read on the device with Tesseract.js and never uploaded."],
+  outcome:"Expiry tracking with a daily rescue mission, 32 rescue recipes ranked by how much at-risk food they use, and receipt scanning.",
+  tools:["React","Tailwind","FastAPI","SQLite","Python","pytest"],
+  viz:{t:"term",l:["fridge · 3 items at risk","→ spinach  expires tomorrow","→ yoghurt  expires in 2 days","rescue recipe ranked first"]}},
+
+ {name:"study-helper-agent", cats:["agents"], lang:"JavaScript", pushed:"2026-11-17", topics:["rag","gemini","redis","nodejs"],
+  desc:"Grounded RAG study assistant: ingests lecture PDFs and notes, answers with citations, and refuses to make things up.",
+  why:"Answers questions from your own lecture notes with citations, and refuses when the notes don't cover it.",
+  problem:"Students want answers from their own lecture notes, not from whatever a chatbot happens to remember.",
+  decisions:["PDFs are parsed, chunked and stored as embeddings in Redis.","Every answer cites the part of the notes it came from.","Questions the notes don't cover get a refusal, not a guess."],
+  outcome:"A Dockerised CLI agent with a ReAct-style loop that answers from your notes or says it can't.",
+  tools:["Node.js","Gemini","Redis","Docker"],
+  viz:{t:"term",l:["> what is a B-tree?","[notes p.14] A balanced tree where…","> who won the 2010 world cup?","not in your notes, so I won't guess"]}},
+
+ {name:"bookmark-manager", cats:["apps"], lang:"Python", pushed:"2026-11-17", topics:["django","kubernetes","ci-cd","nginx","postgresql"],
+  desc:"Production-style Django bookmark manager: PostgreSQL, Redis, Nginx, Gunicorn, Docker Compose, GitHub Actions CI/CD and Kubernetes manifests.",
+  why:"A Django app deployed the production way: Nginx in front of three Gunicorn workers, PostgreSQL and Redis, CI/CD and Kubernetes manifests.",
+  problem:"Writing a web app is one skill. Running it the way production systems run is another.",
+  decisions:["Nginx as reverse proxy in front of three Gunicorn workers, with PostgreSQL and a Redis cache.","Docker Compose locally, Kubernetes manifests for a cluster, GitHub Actions for CI/CD."],
+  outcome:"A small app with the full production setup around it, end to end.",
+  tools:["Python","Django","PostgreSQL","Redis","Nginx","Docker","Kubernetes","GitHub Actions"],
+  viz:{t:"term",l:["$ docker compose up","nginx      ✓ :80","gunicorn   ✓ ×3","postgres ✓   redis ✓"]}},
+
+ {name:"Spaceship-game", cats:["early"], lang:"Python", pushed:"2026-11-17", size:"half", topics:["pygame","game"],
+  desc:"Two-player local space shooter in Python and Pygame, with obstacles, health and rapid-fire power-ups.",
+  why:"A two-player space shooter in pygame, with obstacles, power-ups and a health bar that ends the round.",
+  outcome:"My first complete game loop: input, collisions, power-ups and a win condition.",
+  tools:["Python","pygame"], viz:{t:"term",l:["$ python main.py","P1 ▲ ··· ✦ ··· ▼ P2","power-up collected","P2 health 0 · P1 wins"]}},
+
+ {name:"FTP-server-and-client", cats:["early"], lang:"Python", pushed:"2026-11-17", size:"half", topics:["ftp","networking","pyftpdlib"],
+  desc:"Multi-user FTP server (pyftpdlib) with per-user folders and permissions, plus an interactive CLI client (ftplib).",
+  why:"An FTP server and client where each user can only reach their own folder, with handlers that log every connection event.",
+  outcome:"A working multi-user server with per-user permissions and an interactive client.",
+  tools:["Python"], viz:{t:"term",l:["$ ftp localhost 2121","230 Login successful","ftp> cd /other_user","550 Permission denied"]}}
+];
+const TOTAL_PUBLIC = 17;
+const PLAIN = {
+ "klausel-accel-berlin":{head:"Checks a contract in about 6 seconds, for under a cent.", flow:["A German lease you can't fully read","Finds clauses courts have already struck down","The law, a fair rewrite and a letter to send"]},
+ "bvg-late-note":{head:"Proof your train was late, on a system that costs €0 a month to run.", flow:["“My U8 was 12 minutes late”","Looks up the recorded delay","A note with a link anyone can check"]},
+ "smart-speaking":{head:"Speaking feedback without your video ever leaving your laptop.", flow:["A recording of your talk","Listens and watches, on your own machine","Your top 3 fixes, with timestamps and drills"]},
+ "Agentic-Code-Reviewer":{head:"Reviews every pull request for $0, and is honest about what it misses.", flow:["A pull request","Security, error and test agents read it","A review comment on the PR"]},
+ "github-mcp":{head:"Picks the right tool 95% of the time, up from 63%.", flow:["“Show my open PRs”","Chooses the right GitHub tool","The answer, from the real API"]},
+ "rag-eval-harness":{head:"Finds the right page of the docs 79% of the time, up from 58%.", flow:["A question about Kubernetes","Searches the docs and reranks the results","An answer that cites its source"]},
+ "privacy-first-llm-eval":{head:"Proved that asking for tidy JSON doesn't make small AI models worse.", flow:["60 questions about a private document","3 local models, 3 answer formats","540 graded answers, nothing sent online"]},
+ "text2sql-clarification-engine":{head:"Gets 9 in 10 vague questions right. Models that guess get 2 to 5.", flow:["“Who is our best member?”","Asks which kind of “best” you mean","The right query, and the answer"]},
+ "fridge-graveyard":{head:"Turns what's about to expire into tonight's dinner.", flow:["Spinach that expires tomorrow","Ranks 32 rescue recipes","Cook this one first"]},
+ "study-helper-agent":{head:"Answers from your own notes, and says so when it can't.", flow:["“What is a B-tree?”","Searches your lecture notes","An answer that cites the notes"]},
+ "bookmark-manager":{head:"The whole production setup starts with one command.", flow:["docker compose up","Web server, 3 app workers, database, cache","A running site"]},
+ "Spaceship-game":{head:"Two players, one keyboard, one winner.", flow:["Two players","Collisions, power-ups, health","A winner"]},
+ "FTP-server-and-client":{head:"Every user gets their own folder, and only that.", flow:["A login","Checks which folder is yours","Your files, nobody else's"]}
+};
+const TRY = [
+ {id:"lease", tag:"Klausel", title:"Check a lease clause", sub:"Is this deposit even legal?", screen:"klausel · contract check", lines:[
+   ["you","§ 5 Kaution: Der Mieter zahlt eine Kaution von vier Nettokaltmieten."],
+   ["ai",'<span class="flagd">likely invalid</span>  § 5, deposit'],
+   ["ai","Why: in Germany a rental deposit can be at most three months' cold rent (§ 551 BGB)."],
+   ["ai","Ask for: three months, payable in three instalments."],
+   ["ai","Fair wording: „Der Mieter zahlt eine Kaution von drei Nettokaltmieten.“"],
+   ["ai","Added to your letter to the landlord ✓"]]},
+ {id:"sql", tag:"Text-to-SQL", title:"Ask a database a vague question", sub:"“Who is our best member?”", screen:"text2sql · gym database", lines:[
+   ["you","Who is our best member?"],
+   ["ai","“Best” can mean a few things here. Which one?"],
+   ["opt",'<span class="opt pick">most visits this year</span><span class="opt">highest total spend</span><span class="opt">longest membership</span>'],
+   ["you","Most visits this year."],
+   ["ai",'Running a read-only query:<span class="code">SELECT name, COUNT(*) AS visits … ORDER BY visits DESC LIMIT 1</span>'],
+   ["ai","Here's the member with the most visits this year, and the query I used."]]},
+ {id:"notes", tag:"Study Helper", title:"Ask about your lecture notes", sub:"…and something that isn't in them", screen:"study-helper · lecture notes", lines:[
+   ["you","What is a B-tree?"],
+   ["ai","A self-balancing search tree that keeps data sorted, so lookups stay fast as it grows. [from your notes]"],
+   ["you","Who won the 2010 World Cup?"],
+   ["ai","That isn't in your lecture notes, so I won't guess."]]}
+];

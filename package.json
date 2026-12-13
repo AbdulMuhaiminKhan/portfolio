@@ -1,0 +1,10 @@
+{
+  "name": "abdul-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Abdul Muhaimin Khan, AI engineer in Berlin. Static HTML, CSS and JS, no build step.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "start": "npx --yes serve . -l 3000"
+  }
+}

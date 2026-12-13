@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdul Muhaimin Khan</title>
+<meta name="description" content="Abdul Muhaimin Khan, AI engineer in Berlin. I build LLM systems, and the evals that prove they work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#0F0E0D">
+<meta name="author" content="Abdul Muhaimin Khan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdul Muhaimin Khan · AI engineer">
+<meta property="og:description" content="Abdul Muhaimin Khan, AI engineer in Berlin. I build LLM systems, and the evals that prove they work.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="cur-t">open</span></div><div class="cur-dot" id="cur-dot" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Abdul Muhaimin Khan, back to top">AK<span>.</span></a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#build" data-nav="build">What I build</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#try" data-nav="try">Try it</a>
+      <a href="#path" data-nav="path">Path</a>
+    </nav>
+    <div class="nav-r">
+      <button class="chip k-btn" id="k-btn" aria-label="Search projects and sections" aria-haspopup="dialog"><kbd id="k-key">⌘K</kbd>&nbsp;search</button>
+      <button class="chip" id="btn-motion" aria-pressed="false">reduce motion</button>
+      <button class="chip menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">menu</button>
+      <a class="btn hot sm" href="#contact">Let's talk</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="orb" aria-hidden="true"></div>
+  <h1 class="giant" id="h-hero" aria-label="Abdul Muhaimin Khan, AI engineer"><span>Abdul</span><span class="o">Khan</span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> Muhaimin, AI engineer</span></h1>
+  <div class="me" id="me" role="button" tabindex="0" aria-label="Say hi to Abdul"><span class="bubble" id="bubble" aria-live="polite">Hi, I'm Abdul 👋 <small>tap me</small></span><img src="assets/me.webp" alt="Abdul Muhaimin Khan in a dark coat and tie, wearing headphones, leaning forward on a stool" width="1600" height="1745" decoding="async"></div>
+  <div class="wrap hero-foot">
+    <div class="hero-l">
+      <span class="status"><i aria-hidden="true"></i>Building in Berlin · open to Werkstudent roles</span>
+      <p>I build LLM systems, and the evals that prove they work. Contract checkers, code reviewers, search over your own documents.</p>
+    </div>
+    <div class="hero-r">
+      <p class="role">AI engineer<br><span class="grad-text">LLMs, agents &amp; evals</span></p>
+      <div class="ctas"><a class="btn hot" href="#work">See the work ↓</a><a class="btn line" href="#contact">Hire me</a><button class="btn line" data-cv>CV</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" role="region" aria-label="Project highlights">
+  <div class="mq" id="mq1"></div>
+  <div class="mq rev" id="mq2"></div>
+</div>
+
+<section class="sec about" id="about" aria-labelledby="h-about">
+  <span class="blob b1" aria-hidden="true" data-depth="1"></span><span class="blob b2" aria-hidden="true" data-depth="-.6"></span><span class="blob b3" aria-hidden="true" data-depth="1.4"></span>
+  <div class="wrap about-in">
+    <div class="rv">
+      <span class="eyebrow">About</span>
+      <h2 id="h-about" style="margin-top:14px">I taught it.<br>I shipped it.<br><span class="grad-text">Now I build it.</span></h2>
+      <p class="lead">I started out <b>teaching</b> Python and AI to students from high school to postgrad. Then I spent six months at <b>Think3DDD</b> putting real apps into production. Now I <b>build full-time</b>: AI tools that do one job well, each one tested until the numbers say it works.</p>
+      <div class="ctas"><a class="btn line" href="#path">How I got here</a><a class="btn line" href="https://github.com/AbdulMuhaiminKhan" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b>13</b><span>projects you can open and read</span></div>
+      <div class="stat"><b>6</b><span>shipped with an evaluation harness</span></div>
+      <div class="stat"><b>4</b><span>live demos online right now</span></div>
+      <div class="stat"><b>520 h</b><span>running production systems at Think3DDD</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><section class="sec services" id="build" aria-labelledby="h-build" style="padding-inline:clamp(18px,4vw,56px)">
+  <div class="sec-head rv"><h2 id="h-build">What I build</h2><p>In plain words: what goes in, what the AI does, and what you get back. Tap a project to see it.</p></div>
+  <div class="svc" id="svc"></div>
+</section></div>
+
+<section class="sec" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-work">Selected <span class="grad-text">work</span></h2><p>Six projects, each with the result up front. Scroll and they stack. Open one for the full case study.</p></div>
+    <div class="stack" id="stack"></div>
+    <div class="more-head"><h3>More builds</h3><span class="eyebrow" id="repo-count"></span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="try" aria-labelledby="h-try" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-try">Try it in <span class="grad-text">5 seconds</span></h2><p>Pick a question and watch how three of my projects answer it. No sign-up, no API key.</p></div>
+    <div class="try">
+      <div class="presets" id="presets" role="group" aria-label="Example questions"></div>
+      <div><div class="screen" id="screen" aria-live="polite"></div>
+      <p class="try-note">A scripted replay of how each project behaves, based on its README. No AI runs on this page, so nothing is sent anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="path" aria-labelledby="h-path" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 id="h-path">The path</h2><p>Three stages so far.</p></div>
+    <div class="path">
+      <article class="step rv">
+        <span class="when">Before</span>
+        <h3>Teacher</h3>
+        <p class="sub">AI consultant and programming tutor</p>
+        <ul>
+          <li>Taught Python and computational thinking to high school and bachelor's students.</li>
+          <li>Mentored postgraduate students one to one in AI, including the probability behind machine learning.</li>
+          <li>Learned that if I can explain it simply, I understand it.</li>
+        </ul>
+      </article>
+      <article class="step rv">
+        <span class="when">May – Nov 2026</span>
+        <h3>Think3DDD</h3>
+        <p class="sub">Software Integration &amp; Deployment Intern · Berlin · about 520 hours</p>
+        <ul>
+          <li>Packaged the company's apps in Docker and Docker Compose.</li>
+          <li>Set up and tested production systems on Linux cloud servers.</li>
+          <li>Connected Django to PostgreSQL, Redis and Nginx, with health checks.</li>
+          <li>Turned deploys that took many manual commands into one repeatable script.</li>
+          <li>Helped design database backups and kept secrets out of code.</li>
+        </ul>
+      </article>
+      <article class="step now rv">
+        <span class="when">Now</span>
+        <h3>Building</h3>
+        <p class="sub">Full-time on my own projects, in Berlin</p>
+        <ul>
+          <li>Klausel: built in one day at Accel AI Innovate Berlin.</li>
+          <li>BVG Late Note: live on Azure for €0 a month.</li>
+          <li>SmartSpeaking: a speaking coach that runs on your laptop.</li>
+          <li>Open to AI Engineering Werkstudent roles.</li>
+        </ul>
+        <div class="links2"><button data-open="klausel-accel-berlin">Klausel</button><button data-open="bvg-late-note">BVG Late Note</button><button data-open="smart-speaking">SmartSpeaking</button></div>
+      </article>
+    </div>
+    <div class="roots rv">
+      <span><b>Studying</b> B.Sc. Computer Science, SRH Berlin · average 1.8</span>
+      <span><b>School</b> A* in Computer Science, Jeddah</span>
+      <span><b>Route</b> Lahore → Jeddah → Berlin</span>
+      <span><b>Languages</b> English, Urdu, Hindi, German (B1)</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="h-contact">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow" style="position:relative">Contact</span>
+    <h2 id="h-contact" style="margin-top:14px">Let's build<br><span class="grad-text">what's next</span></h2>
+    <p>I'm looking for an AI Engineering Werkstudent or internship role, in Berlin or remote. Email is fastest.</p>
+    <div class="ctas">
+      <button class="btn hot" data-mail>Email me</button>
+      <button class="btn line" data-cv>My CV</button>
+      <button class="btn line" id="copy-mail">Copy email</button>
+      <a class="btn line" href="https://www.linkedin.com/in/abdulmuhaiminkhan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn line" href="https://github.com/AbdulMuhaiminKhan" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <p class="mail" id="mail">abdul.muhaimin.khan.official@gmail.com</p>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer>
+  <span>© 2026 Abdul Muhaimin Khan · Berlin</span>
+  <nav aria-label="Footer"><a href="#work">Work</a><a href="#try">Try it</a><a href="#path">Path</a><a href="#cv" data-cv>CV</a><button class="chip" id="copy-site" style="padding:3px 10px">copy portfolio link</button></nav>
+</footer></div>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="story" id="story"></div></dialog>
+<dialog class="pop" id="cvd" aria-labelledby="cv-t"><div class="story cvs">
+<button class="close" aria-label="Close" data-x>✕</button>
+<span class="k">Curriculum vitae · AI Engineering Werkstudent, 20 h/week</span>
+<h3 id="cv-t">Abdul Muhaimin Khan</h3>
+<div class="acts" style="margin-top:6px"><a class="btn hot sm" href="assets/Abdul_Muhaimin_Khan_CV.pdf" target="_blank" rel="noopener">Open the PDF ↗</a><button class="btn line sm" data-mail>Email me</button></div>
+<div class="cs">
+<section><h4>Contact</h4><p>abdul.muhaimin.khan.official@gmail.com · linkedin.com/in/abdulmuhaiminkhan · github.com/AbdulMuhaiminKhan</p></section>
+<section><h4>Availability</h4><p>Immediately · 20 h/week during the semester · Berlin, on-site, hybrid or remote. Student residence permit (§ 16b AufenthG) until 12/2028; working-student employment permitted.</p></section>
+<section><h4>Profile</h4><p>Computer Science student at SRH Berlin (grade 1.8) focused on AI engineering, programming in Python since 2022. I build LLM applications, AI agents and RAG systems and prove they work with evaluations before they ship: test sets, ablations and confidence intervals instead of demos. I raised an AI agent's tool-call accuracy from 63% to 95% and built a live contract-review AI that scores F1 0.99 where the same model alone scores 0.38.</p></section>
+<section><h4>Education</h4><ul><li><b>10/2025–2028</b> · B.Sc. Computer Science (Fast Track), SRH University of Applied Sciences Berlin · current grade 1.8</li></ul></section>
+<section><h4>Experience</h4><ul><li><b>05/2026–11/2026</b> · Software Integration &amp; Deployment Intern (AI agent team), Think3DDD, Berlin. Connected backend services to PostgreSQL, packaged apps into Docker containers, set up and tested cloud deployments, scripted updates, helped plan security and backups.</li><li><b>08/2025–05/2026</b> · AI Consultant &amp; Programming Tutor (self-employed), Berlin. Taught AI/ML, Python and Java one to one, high school to postgraduate.</li></ul></section>
+<section><h4>Projects</h4><ul><li><b>Klausel</b> (12/2026) · contract-review AI, Accel AI Innovate hackathon. F1 0.99–1.00 vs 0.38 for the same model prompted directly; $0.0027 and 5.7 s per contract.</li><li><b>GitHub MCP Server</b> (10/2026) · tool-selection benchmark; a local 7B model went from 63% to 95% correct tool calls. On PyPI and the official MCP Registry.</li><li><b>RAG Evaluation Harness</b> (10/2026) · 24-configuration ablation on 186 questions: Recall@5 0.58 → 0.79, with a CI gate against regressions.</li><li><b>privacy-first-llm-eval</b> (10/2026) · 540 answers from three local models: forcing JSON output cost no accuracy.</li><li><b>SmartSpeaking</b> (2026) · local AI public-speaking coach with Whisper, MediaPipe and a local LLM.</li></ul></section>
+<section><h4>Hackathons</h4><ul><li><b>12/2026</b> · Accel AI Innovate, Berlin: built Klausel in one day</li><li><b>11/2026</b> · European Defense Tech Hackathon, Berlin: drone tracking (Erebos); RF fingerprinting (Team ATM)</li></ul></section>
+<section><h4>Skills</h4><ul><li><b>LLM &amp; agents</b> · RAG (hybrid search, reranking), tool calling, MCP, LangGraph, structured output, text-to-SQL, Whisper, Ollama</li><li><b>Evaluation</b> · test sets, ablations, bootstrap CIs, Recall@k / MRR / nDCG, F1, CI regression gates, latency and cost</li><li><b>Engineering</b> · Python, FastAPI, SQL, PostgreSQL, Docker, Kubernetes, Azure, GitHub Actions, pytest, TypeScript</li><li><b>Languages</b> · English (fluent) · German (B1) · Urdu (native) · Hindi (fluent)</li></ul></section>
+</div></div></dialog>
+<dialog class="pop mailpop" id="maild" aria-labelledby="mail-t"><div class="story">
+<button class="close" aria-label="Close" data-x>✕</button>
+<span class="k">Email</span><h3 id="mail-t">Write to me</h3>
+<p class="mail" style="margin:6px 0 18px">abdul.muhaimin.khan.official@gmail.com</p>
+<div class="mailopts">
+<a class="btn hot" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=abdul.muhaimin.khan.official@gmail.com&amp;su=Hi%20Abdul" target="_blank" rel="noopener">Open in Gmail ↗</a>
+<a class="btn line" href="https://outlook.live.com/mail/0/deeplink/compose?to=abdul.muhaimin.khan.official@gmail.com&amp;subject=Hi%20Abdul" target="_blank" rel="noopener">Open in Outlook ↗</a>
+<a class="btn line" href="mailto:abdul.muhaimin.khan.official@gmail.com?subject=Hi%20Abdul" target="_blank" rel="noopener">My mail app</a>
+<button class="btn line" data-copymail>Copy address</button>
+</div></div></dialog>
+<dialog class="cmdk" id="cmdk" aria-label="Search"><div class="box"><input id="k-in" placeholder="Jump to a project, section or action…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="k-list"><ul id="k-list" role="listbox"></ul><p class="hint">↑ ↓ to move · Enter to open · Esc to close</p></div></dialog>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
