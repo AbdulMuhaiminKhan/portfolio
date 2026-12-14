@@ -105,7 +105,7 @@ section{position:relative}
 .blob{position:absolute;border-radius:50%;pointer-events:none;translate:var(--bx,0px) var(--by,0px);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 22%),radial-gradient(circle at 60% 70%,var(--flare),var(--ember) 45%,#5a1606 100%);box-shadow:inset -12px -18px 40px rgba(0,0,0,.35),0 30px 60px -30px rgba(255,80,40,.7)}
 .b1{width:150px;height:150px;right:6%;top:8%}
 .b2{width:70px;height:70px;right:44%;bottom:10%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 24%),radial-gradient(circle at 60% 70%,var(--amber),#c5701a 60%,#4a2405)}
-.b3{width:38px;height:38px;left:4%;top:16%}
+.b3{width:38px;height:38px;left:1.5%;top:4%}
 .motion .blob{animation:bob 7s ease-in-out infinite}
 .motion .b2{animation-delay:-2s}.motion .b3{animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-14px)}}
@@ -354,3 +354,5 @@ details.drawer .inner{padding:0 16px 16px;display:grid;gap:12px;color:var(--mute
 .no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}
 .no-motion{scroll-behavior:auto}
 .no-motion .sc{scale:1}
+.hero-l .who{font:400 .95rem/1.35 var(--f-body);color:var(--mute);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero-l .who b{font:700 1.25rem var(--f-display);color:var(--fg);letter-spacing:.01em}

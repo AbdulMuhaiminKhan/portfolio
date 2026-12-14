@@ -32,7 +32,7 @@ const REPOS = [
   tools:["Python","FastAPI","React","Ollama","Whisper","MediaPipe","Docker"],
   viz:{t:"term",l:["recording · analysing","pace · fillers · pauses","eye contact · posture","→ top 3 fixes, with drills"]}},
 
- {name:"Agentic-Code-Reviewer", cats:["agents","evals"], lang:"Python", pushed:"2026-10-21", topics:["ai-agents","code-review","langgraph","security","streamlit"], size:"wide",
+ {name:"Agentic-Code-Reviewer", title:"Agentic Code Reviewer", cats:["agents","evals"], lang:"Python", pushed:"2026-10-21", topics:["ai-agents","code-review","langgraph","security","streamlit"], size:"wide",
   desc:"Multi-agent PR reviewer (LangGraph + local Ollama, $0) evaluated on 79 real vulnerabilities from GitHub Security Advisories.",
   why:"A $0 multi-agent PR reviewer backtested on real CVEs. It caught 7 of 7 planted bugs and 4 of 39 real ones, and the write-up says so.",
   problem:"AI code reviewers are usually shown off on toy bugs. Does one actually catch real, published vulnerabilities?",
@@ -42,7 +42,7 @@ const REPOS = [
   tools:["Python","LangGraph","Ollama","Streamlit","Eval harness"],
   viz:{t:"bars",cap:"vulnerabilities caught by a local 7B model",b:[["planted bugs",0,100,"7 / 7",1],["real app CVEs",0,10.3,"4 / 39"],["Django CVEs",0,10,"1–4 / 40"]],note:"the model's judgement is the bottleneck"}},
 
- {name:"github-mcp", cats:["agents","evals"], lang:"Python", pushed:"2026-10-08", homepage:"https://abdulmuhaiminkhan.github.io/github-mcp/", topics:["mcp","model-context-protocol","tool-use","benchmark","ollama"], size:"tall",
+ {name:"github-mcp", title:"GitHub MCP Server", cats:["agents","evals"], lang:"Python", pushed:"2026-10-08", homepage:"https://abdulmuhaiminkhan.github.io/github-mcp/", topics:["mcp","model-context-protocol","tool-use","benchmark","ollama"], size:"tall",
   desc:"Read-only GitHub MCP server + a tool-selection benchmark: 63% → 95% on a local 7B model, with an ablation of where the gain came from.",
   why:"Took a local 7B model from 63% to 95% at picking the right tool, and the ablation shows most of the gain came from input handling, not wording.",
   problem:"An MCP server is only useful if the model picks the right tool with the right arguments. Most people rewrite tool descriptions and hope.",
@@ -52,7 +52,7 @@ const REPOS = [
   tools:["Python","MCP","Ollama","Docker","Eval harness"],
   viz:{t:"bars",cap:"right tool, right arguments",b:[["v1 descriptions",0,63,"63%"],["v2 descriptions",0,95,"95%",1],["held-out, v1",0,60,"60%"],["held-out, v2",0,90,"90%",1]],note:"+17 of the 32 points came from accepting bare repo names"}},
 
- {name:"rag-eval-harness", cats:["evals"], lang:"Python", pushed:"2026-10-14", topics:["rag","llm-as-a-judge","bm25","reranking","kubernetes"], size:"wide",
+ {name:"rag-eval-harness", title:"RAG Eval Harness", cats:["evals"], lang:"Python", pushed:"2026-10-14", topics:["rag","llm-as-a-judge","bm25","reranking","kubernetes"], size:"wide",
   desc:"RAG over the Kubernetes docs with an evaluation harness: 24-config ablation, bootstrap CIs, calibrated LLM judge, CI regression gate.",
   why:"Compared 24 retrieval setups on 186 questions about the Kubernetes docs. A reranker took top-5 evidence recall from 58.2% to 78.7%.",
   problem:"Most RAG demos never measure whether retrieval found the right evidence, or whether the answer actually follows from it.",
@@ -61,7 +61,7 @@ const REPOS = [
   tools:["Python","Ollama","BM25","GitHub Actions","Eval harness"],
   viz:{t:"bars",cap:"evidence found in the top 5",b:[["embeddings only",0,58.2,"58.2%"],["hybrid + reranker",0,78.7,"78.7%",1]],note:"the reranker beat every other change"}},
 
- {name:"privacy-first-llm-eval", cats:["evals"], lang:"Python", pushed:"2026-10-07", homepage:"https://abdulmuhaiminkhan.github.io/privacy-first-llm-eval/", topics:["llm-evaluation","local-llm","calibration","structured-output","privacy"],
+ {name:"privacy-first-llm-eval", title:"Privacy-first LLM Eval", cats:["evals"], lang:"Python", pushed:"2026-10-07", homepage:"https://abdulmuhaiminkhan.github.io/privacy-first-llm-eval/", topics:["llm-evaluation","local-llm","calibration","structured-output","privacy"],
   desc:"Does forcing JSON make small local LLMs worse? Controlled offline experiment: 540 answers, 3 models, calibration and latency analysis.",
   why:"Tests whether forcing JSON makes small local models worse, fully offline. It didn't, and their confidence scores behaved like a switch, not a probability.",
   problem:"Does forcing JSON output make small local models less accurate, and do they know when they're wrong?",
@@ -70,7 +70,7 @@ const REPOS = [
   tools:["Python","Ollama","Pydantic","Streamlit","Eval harness"],
   viz:{t:"bars",cap:"answers that reported confidence exactly 1.0",b:[["of 540 answers",0,88,"475",1]],note:"AUROC 0.58: confidence barely separates right from wrong"}},
 
- {name:"text2sql-clarification-engine", cats:["evals","agents"], lang:"Python", pushed:"2026-09-30", topics:["text-to-sql","pydantic","mysql","groq","docker"], size:"wide",
+ {name:"text2sql-clarification-engine", title:"Text-to-SQL that asks first", cats:["evals","agents"], lang:"Python", pushed:"2026-09-30", topics:["text-to-sql","pydantic","mysql","groq","docker"], size:"wide",
   desc:"Text-to-SQL with an LLM clarification engine: asks targeted questions when a query is ambiguous instead of guessing.",
   why:"Asks what you mean before it writes SQL. On ambiguous questions it got 90% right, where a model that always guesses got 20 to 50%.",
   problem:"Ask a database “who is our best member?” and a text-to-SQL model quietly guesses what “best” means.",
@@ -88,7 +88,7 @@ const REPOS = [
   tools:["React","Tailwind","FastAPI","SQLite","Python","pytest"],
   viz:{t:"term",l:["fridge · 3 items at risk","→ spinach  expires tomorrow","→ yoghurt  expires in 2 days","rescue recipe ranked first"]}},
 
- {name:"study-helper-agent", cats:["agents"], lang:"JavaScript", pushed:"2026-11-17", topics:["rag","gemini","redis","nodejs"],
+ {name:"study-helper-agent", title:"Study Helper Agent", cats:["agents"], lang:"JavaScript", pushed:"2026-11-17", topics:["rag","gemini","redis","nodejs"],
   desc:"Grounded RAG study assistant: ingests lecture PDFs and notes, answers with citations, and refuses to make things up.",
   why:"Answers questions from your own lecture notes with citations, and refuses when the notes don't cover it.",
   problem:"Students want answers from their own lecture notes, not from whatever a chatbot happens to remember.",
@@ -97,7 +97,7 @@ const REPOS = [
   tools:["Node.js","Gemini","Redis","Docker"],
   viz:{t:"term",l:["> what is a B-tree?","[notes p.14] A balanced tree where…","> who won the 2010 world cup?","not in your notes, so I won't guess"]}},
 
- {name:"bookmark-manager", cats:["apps"], lang:"Python", pushed:"2026-11-17", topics:["django","kubernetes","ci-cd","nginx","postgresql"],
+ {name:"bookmark-manager", title:"Bookmark Manager", cats:["apps"], lang:"Python", pushed:"2026-11-17", topics:["django","kubernetes","ci-cd","nginx","postgresql"],
   desc:"Production-style Django bookmark manager: PostgreSQL, Redis, Nginx, Gunicorn, Docker Compose, GitHub Actions CI/CD and Kubernetes manifests.",
   why:"A Django app deployed the production way: Nginx in front of three Gunicorn workers, PostgreSQL and Redis, CI/CD and Kubernetes manifests.",
   problem:"Writing a web app is one skill. Running it the way production systems run is another.",
@@ -106,13 +106,13 @@ const REPOS = [
   tools:["Python","Django","PostgreSQL","Redis","Nginx","Docker","Kubernetes","GitHub Actions"],
   viz:{t:"term",l:["$ docker compose up","nginx      ✓ :80","gunicorn   ✓ ×3","postgres ✓   redis ✓"]}},
 
- {name:"Spaceship-game", cats:["early"], lang:"Python", pushed:"2026-11-17", size:"half", topics:["pygame","game"],
+ {name:"Spaceship-game", title:"Spaceship Game", cats:["early"], lang:"Python", pushed:"2026-11-17", size:"half", topics:["pygame","game"],
   desc:"Two-player local space shooter in Python and Pygame, with obstacles, health and rapid-fire power-ups.",
   why:"A two-player space shooter in pygame, with obstacles, power-ups and a health bar that ends the round.",
   outcome:"My first complete game loop: input, collisions, power-ups and a win condition.",
   tools:["Python","pygame"], viz:{t:"term",l:["$ python main.py","P1 ▲ ··· ✦ ··· ▼ P2","power-up collected","P2 health 0 · P1 wins"]}},
 
- {name:"FTP-server-and-client", cats:["early"], lang:"Python", pushed:"2026-11-17", size:"half", topics:["ftp","networking","pyftpdlib"],
+ {name:"FTP-server-and-client", title:"FTP Server & Client", cats:["early"], lang:"Python", pushed:"2026-11-17", size:"half", topics:["ftp","networking","pyftpdlib"],
   desc:"Multi-user FTP server (pyftpdlib) with per-user folders and permissions, plus an interactive CLI client (ftplib).",
   why:"An FTP server and client where each user can only reach their own folder, with handlers that log every connection event.",
   outcome:"A working multi-user server with per-user permissions and an interactive client.",
