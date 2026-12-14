@@ -35,3 +35,10 @@ Checked on 14 Dec 2026 against the rendered files in `out/`.
 - [x] `poster.png`: 1080×1350.
 
 The actual values from `ffprobe` are in `out/ffprobe.txt` after each render.
+
+## Voiceover
+
+- [x] Every spoken line matches a caption or headline on screen; no new claims.
+- [x] Each line fits inside its segment (checked by `tools/voice.py`, which fails if the voice runs past the end).
+- [x] Loudness normalised to about -15 LUFS, true peak -1.5 dB.
+- [x] Captions remain, so the video still works with the sound off.

@@ -1,0 +1,58 @@
+{
+ "full": [
+  {
+   "file": "vo/full-0.wav",
+   "start": 0.12
+  },
+  {
+   "file": "vo/full-1.wav",
+   "start": 3.125
+  },
+  {
+   "file": "vo/full-2.wav",
+   "start": 10.2
+  },
+  {
+   "file": "vo/full-3.wav",
+   "start": 20.12
+  },
+  {
+   "file": "vo/full-4.wav",
+   "start": 30.12
+  },
+  {
+   "file": "vo/full-5.wav",
+   "start": 40.12
+  },
+  {
+   "file": "vo/full-6.wav",
+   "start": 48.12
+  },
+  {
+   "file": "vo/full-7.wav",
+   "start": 55.12
+  }
+ ],
+ "teaser": [
+  {
+   "file": "vo/teaser-0.wav",
+   "start": 0.12
+  },
+  {
+   "file": "vo/teaser-1.wav",
+   "start": 3.125
+  },
+  {
+   "file": "vo/teaser-2.wav",
+   "start": 6.12
+  },
+  {
+   "file": "vo/teaser-3.wav",
+   "start": 9.12
+  },
+  {
+   "file": "vo/teaser-4.wav",
+   "start": 12.12
+  }
+ ]
+}

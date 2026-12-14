@@ -4,9 +4,10 @@ import { loadFont as serif } from "@remotion/google-fonts/InstrumentSerif";
 import { loadFont as mono } from "@remotion/google-fonts/JetBrainsMono";
 import { loadFont as kanit } from "@remotion/google-fonts/Kanit";
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Acr, Craft, Cta, Hook, Klausel, More, Who, Why } from "./Scenes";
 import { Dust, Rig } from "./three";
+import VO from "../public/vo/vo.json";
 import { CTA, FPS, FULL, Segment, SceneId, starts, TEASER } from "./timeline";
 
 const F = {
@@ -137,6 +138,12 @@ export const Promo = ({ variant }: { variant: "full" | "teaser" }) => {
       {segs.map((s, i) => (
         <Sequence key={i} from={Math.round(st[i] * FPS)} durationInFrames={Math.round(s.dur * FPS)}>
           <Overlay seg={s} first={i === 0} wide={wide} />
+        </Sequence>
+      ))}
+      {/* Voiceover: Kokoro-82M (am_michael), made by tools/voice.py */}
+      {VO[variant].map((v, i) => (
+        <Sequence key={`vo${i}`} from={Math.round(v.start * FPS)} layout="none">
+          <Audio src={staticFile(v.file)} />
         </Sequence>
       ))}
     </AbsoluteFill>
