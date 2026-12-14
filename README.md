@@ -49,6 +49,10 @@ portfolio/
 └── docs/             screenshots for this README
 ```
 
+## Promo video
+
+`demo-video/` holds a 60-second 3D LinkedIn promo built with Remotion and React Three Fiber, in 4:5, 16:9 and a 15-second teaser. Run `cd demo-video && npm install && npm run render`. See [demo-video/README.md](demo-video/README.md).
+
 ## Run locally
 
 ```bash

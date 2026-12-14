@@ -1,0 +1,22 @@
+1
+00:00:00,000 --> 00:00:03,000
+Abdul Muhaimin Khan · AI engineer · Berlin
+
+2
+00:00:03,000 --> 00:00:06,000
+Available now · AI Werkstudent · Berlin
+
+3
+00:00:06,000 --> 00:00:09,000
+Klausel: same model, F1 0.38 → 1.00
+
+4
+00:00:09,000 --> 00:00:12,000
+Code reviewer: 4 of 39 real CVEs, stated openly
+
+5
+00:00:12,000 --> 00:00:17,000
+Portfolio: abdulmuhaiminkhan.github.io/portfolio
+GitHub: AbdulMuhaiminKhan
+DM me for AI Werkstudent roles in Berlin.
+
