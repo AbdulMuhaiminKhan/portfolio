@@ -5,11 +5,11 @@ const CATS = {evals:"LLM & evals", agents:"Agents & tools", apps:"Full-stack & c
 const FEATURED = "klausel-accel-berlin";
 // Real repo data from GitHub (re-scanned 7 Dec 2026). "why", problem, decisions and outcome are DRAFTS written from each README.
 const REPOS = [
- {name:"klausel-accel-berlin", limits:"On 25 real clauses labelled by German courts it missed 4 of 17 invalid ones and wrongly flagged 2 of 8 valid ones.", title:"Klausel", cats:["evals","apps"], lang:"TypeScript", pushed:"2026-12-03", homepage:"https://klausel.vercel.app", topics:["legal-tech","german-law","llm","nemotron","nextjs","hackathon"],
+ {name:"klausel-accel-berlin", limits:"On 25 real clauses labelled by German courts it missed 4 of 17 invalid ones and wrongly flagged 2 of 8 valid ones.", title:"Klausel", cats:["evals","apps"], lang:"TypeScript", pushed:"2026-12-22", homepage:"https://klausel.vercel.app", topics:["legal-tech","german-law","llm","nemotron","nextjs","hackathon"],
   desc:"Flags likely invalid clauses in German rental, job and subscription contracts. Quotes the clause, cites the law, redrafts it fairly and writes the letter.",
   why:"Reads German leases and job contracts, flags clauses courts have already struck down, cites the law and writes the letter asking for a fix. Built in one day.",
   problem:"Every year people move to Germany and, in their first weeks, sign a lease, a job contract and a phone contract they can't fully read. Many leases still contain clauses courts struck down years ago, and people pay for them because they don't know.",
-  decisions:["Deterministic code does what a model shouldn't: masking IBANs and phone numbers before any model call, splitting the contract into clauses, and dropping any flag whose quote isn't literally in the clause.","Clauses are checked against 45 sourced red-flag rules, each with “do not flag” counter-examples.","The verdict is computed from the verified points, not written by the model."],
+  decisions:["Deterministic code does what a model shouldn't: masking IBANs and phone numbers before the check, splitting the contract into clauses, and dropping any flag whose quote isn't literally in the clause.","Clauses are checked against 45 sourced red-flag rules, each with “do not flag” counter-examples.","The verdict is computed from the verified points, not written by the model.","A failed check is reported as an error, not as a clean contract, and a partly read contract is never called standard.","Every AI route checks request limits and a daily AI budget before calling the model, and retries when the provider is overloaded."],
   outcome:"The same Nemotron model scores F1 0.38 when asked directly and 1.00 inside Klausel on 30 labelled contracts, at $0.0027 a contract.",
   tools:["Next.js","TypeScript","Nemotron","Eval harness"],
   viz:{t:"bars",cap:"F1 on 30 labelled contracts",b:[["Nemotron, asked directly",0,38,"0.38"],["Opus 5.5, asked directly",0,96,"0.96"],["Klausel on Nemotron",0,100,"1.00",1]],note:"same model, different pipeline: the pipeline is the product"}},
@@ -88,14 +88,14 @@ const REPOS = [
   tools:["React","Tailwind","FastAPI","SQLite","Python","pytest"],
   viz:{t:"term",l:["fridge · 3 items at risk","→ spinach  expires tomorrow","→ yoghurt  expires in 2 days","rescue recipe ranked first"]}},
 
- {name:"study-helper-agent", title:"Study Helper Agent", cats:["agents"], lang:"JavaScript", pushed:"2026-11-17", topics:["rag","gemini","redis","nodejs"],
-  desc:"Grounded RAG study assistant: ingests lecture PDFs and notes, answers with citations, and refuses to make things up.",
-  why:"Answers questions from your own lecture notes with citations, and refuses when the notes don't cover it.",
-  problem:"Students want answers from their own lecture notes, not from whatever a chatbot happens to remember.",
-  decisions:["PDFs are parsed, chunked and stored as embeddings in Redis.","Every answer cites the part of the notes it came from.","Questions the notes don't cover get a refusal, not a guess."],
-  outcome:"A Dockerised CLI agent with a ReAct-style loop that answers from your notes or says it can't.",
-  tools:["Node.js","Gemini","Redis","Docker"],
-  viz:{t:"term",l:["> what is a B-tree?","[notes p.14] A balanced tree where…","> who won the 2010 world cup?","not in your notes, so I won't guess"]}},
+ {name:"study-helper-agent", limits:"Only search is measured so far, on 30 questions written for two sample files. Gemini's answers are not. The similarity cut-off stopped 8 of 16 questions the notes don't cover, so the other 8 rely on Gemini to refuse.", title:"Study Helper Agent", cats:["agents","evals"], lang:"JavaScript", pushed:"2026-12-22", topics:["rag","gemini","redis","nodejs"],
+  desc:"Grounded RAG study assistant: semantic search over lecture PDFs and notes, with answers that cite file and page.",
+  why:"Finds the right passage in your lecture notes by meaning, answers from it with the file and page, and is told to refuse when the notes don't cover it.",
+  problem:"Students want answers from their own lecture notes, not from whatever a chatbot happens to remember. My first version searched by word overlap and found the right passage for 1 of 30 test questions.",
+  decisions:["Rebuilt search on embeddings that run on your own machine, so a question doesn't have to use the same words as the notes.","Settings were chosen on 14 separate questions, so the 30 test questions stayed unseen.","Only passages the answer cites are listed, by file and page, and a citation to a source that doesn't exist triggers a warning.","44 tests run on every pull request, and the build fails if search quality drops below 70%."],
+  outcome:"Search now finds the right passage for 24 of 30 held-out questions, up from 1 of 30 with the old code.",
+  tools:["Node.js","Gemini","Redis","Docker","GitHub Actions","Eval harness"],
+  viz:{t:"bars",cap:"right passage found, 30 held-out questions",b:[["word overlap, top 3",0,3.3,"1/30"],["semantic, top 3",0,73.3,"22/30"],["semantic, top 5",0,80,"24/30",1]],note:"the agent passes the top 5 to Gemini"}},
 
  {name:"bookmark-manager", title:"Bookmark Manager", cats:["apps"], lang:"Python", pushed:"2026-11-17", topics:["django","kubernetes","ci-cd","nginx","postgresql"],
   desc:"Production-style Django bookmark manager: PostgreSQL, Redis, Nginx, Gunicorn, Docker Compose, GitHub Actions CI/CD and Kubernetes manifests.",
@@ -129,7 +129,7 @@ const PLAIN = {
  "privacy-first-llm-eval":{head:"Proved that asking for tidy JSON doesn't make small AI models worse.", flow:["60 questions about a private document","3 local models, 3 answer formats","540 graded answers, nothing sent online"]},
  "text2sql-clarification-engine":{head:"Gets 9 in 10 vague questions right. Models that guess get 2 to 5.", flow:["“Who is our best member?”","Asks which kind of “best” you mean","The right query, and the answer"]},
  "fridge-graveyard":{head:"Turns what's about to expire into tonight's dinner.", flow:["Spinach that expires tomorrow","Ranks 32 rescue recipes","Cook this one first"]},
- "study-helper-agent":{head:"Answers from your own notes, and says so when it can't.", flow:["“What is a B-tree?”","Searches your lecture notes","An answer that cites the notes"]},
+ "study-helper-agent":{head:"Finds the right passage in your notes 24 times out of 30, up from 1.", flow:["“What is a B-tree?”","Searches your lecture notes by meaning","An answer that cites file and page"]},
  "bookmark-manager":{head:"The whole production setup starts with one command.", flow:["docker compose up","Web server, 3 app workers, database, cache","A running site"]},
  "Spaceship-game":{head:"Two players, one keyboard, one winner.", flow:["Two players","Collisions, power-ups, health","A winner"]},
  "FTP-server-and-client":{head:"Every user gets their own folder, and only that.", flow:["A login","Checks which folder is yours","Your files, nobody else's"]}
