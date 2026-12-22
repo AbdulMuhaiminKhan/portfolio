@@ -25,10 +25,7 @@ const flowOf = r => flowHTML((PLAIN[r.name]||{}).flow);
 // marquee
 const top = REPOS.filter(r=>!r.cats.includes("early"));
 const r1 = top.map(r=>`<a class="mq-it" href="#${slug(r.name)}" data-open="${r.name}"><b>${esc(label(r))}</b><span>${esc(head(r))}</span></a>`).join("");
-const CAPS = ["Contract review","Answers with sources","Code review","Ask a database in plain words","Assistants that use tools","Speaking coach","Private AI that runs offline","Proof that the AI works","Shipping to the cloud"];
-const r2 = CAPS.map(c=>`<span class="mq-it"><i>✦</i><b>${esc(c)}</b></span>`).join("");
 $("#mq1").innerHTML = r1 + `<span class="dup" style="display:contents" aria-hidden="true">${r1.replace(/<a /g,'<a tabindex="-1" ')}</span>`;
-$("#mq2").innerHTML = r2 + `<span class="dup" style="display:contents" aria-hidden="true">${r2}</span>`;
 
 // services
 const SERVICES = [
@@ -51,12 +48,15 @@ $("#stack").innerHTML = FEATURE.map((n,i)=>{ const r=byName[n]; return `<div cla
   <div class="sc-r">${flowOf(r)}${vizHTML(r.viz)}</div></article></div>`; }).join("");
 
 // more builds grid
-const rest = REPOS.filter(r=>!FEATURE.includes(r.name));
+const rest = REPOS.filter(r=>!FEATURE.includes(r.name)&&!r.cats.includes("early"));
+const early = REPOS.filter(r=>r.cats.includes("early"));
 $("#repo-count").textContent = `${TOTAL_PUBLIC} public repos on GitHub`;
-$("#grid").innerHTML = rest.map(r=>`<article class="card" id="${slug(r.name)}"><span class="k">${r.cats.map(c=>CATS[c]).join(" · ")}</span><h4>${esc(label(r))}</h4><p class="head">${esc(head(r))}</p>${flowOf(r)}
+$("#grid").innerHTML = rest.map(r=>`<article class="card" id="${slug(r.name)}"><span class="k">${r.cats.map(c=>CATS[c]).join(" · ")}</span><h4>${esc(label(r))}</h4><p class="head">${esc(head(r))}</p>
   <div class="row"><span class="meta">${esc(r.lang)} · ${fmt(r.pushed)}</span><button class="hood-btn" data-hood aria-expanded="false">under the hood</button></div>
   <div class="hood" hidden>${stackOf(r).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-  <button class="open" aria-label="Open the case study for ${esc(label(r))}" data-open="${r.name}"></button></article>`).join("");
+  <button class="open" aria-label="Open the case study for ${esc(label(r))}" data-open="${r.name}"></button></article>`).join("")
+  + `<article class="card early-card"><span class="k">${esc(CATS.early)}</span><h4>Where it started</h4><p class="head">Two small early programs: a game and a file server.</p>
+  <ul class="early-list">${early.map(r=>`<li id="${slug(r.name)}"><button data-open="${r.name}"><b>${esc(label(r))}</b><span>${esc(head(r))}</span></button></li>`).join("")}</ul></article>`;
 
 // dialog
 function related(r){ return REPOS.filter(o=>o!==r).map(o=>({o,s:o.cats.filter(c=>r.cats.includes(c)).length*2+o.tools.filter(t=>r.tools.includes(t)&&t!=="Python").length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.o); }
@@ -66,7 +66,7 @@ function openRepo(name,push=true){
   $("#story").innerHTML=`<button class="close" aria-label="Close" id="dlg-close">✕</button>
    <span class="k">${r.cats.map(c=>CATS[c]).join(" · ")}</span><h3 id="dlg-title">${esc(label(r))}</h3><p class="head">${esc(head(r))}</p>
    ${flowOf(r)}
-   <div class="cs">${r.problem?`<section><h4>The problem</h4><p>${esc(r.problem)}</p></section>`:""}${r.decisions?`<section><h4>What I decided</h4><ul>${r.decisions.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>`:""}${r.outcome?`<section><h4>${r.problem?"What happened":"What it does"}</h4><p>${esc(r.outcome)}</p></section>`:""}</div>
+   <div class="cs">${r.problem?`<section><h4>The problem</h4><p>${esc(r.problem)}</p></section>`:""}${r.decisions?`<section><h4>What I decided</h4><ul>${r.decisions.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>`:""}${r.outcome?`<section><h4>${r.problem?"What happened":"What it does"}</h4><p>${esc(r.outcome)}</p></section>`:""}${r.limits?`<section><h4>What didn't work</h4><p>${esc(r.limits)}</p></section>`:""}</div>
    ${vizHTML(r.viz)}
    ${r.extra?r.extra.map(x=>`<p style="margin-top:14px;color:var(--mute)"><b style="color:var(--amber)">${esc(x.name)} · ${esc(x.label)}:</b> ${esc(x.desc)} <a href="${x.href}" target="_blank" rel="noopener">${esc(x.link)} ↗</a></p>`).join(""):""}
    <div class="acts">${r.homepage?`<a class="btn hot sm" href="${r.homepage}" target="_blank" rel="noopener">Open the live site ↗</a>`:""}<a class="btn ${r.homepage?"line":"hot"} sm" href="${GH+r.name}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn line sm" href="#contact" data-close>Talk to me about this</a><button class="btn line sm" data-share="${slug(r.name)}">Share</button></div>
@@ -89,7 +89,7 @@ const links=$("#links"), mb=$("#menu-btn");
 function closeMenu(){ links.classList.remove("open"); mb.setAttribute("aria-expanded","false"); mb.textContent="menu"; }
 mb.onclick=()=>{ const on=!links.classList.contains("open"); links.classList.toggle("open",on); mb.setAttribute("aria-expanded",on); mb.textContent=on?"close":"menu"; };
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) $$("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===e.target.id)); }),{rootMargin:"-45% 0px -50% 0px"});
-["about","build","work","try","path","contact"].forEach(id=>navIO.observe(document.getElementById(id)));
+["work","about","build","try","path","contact"].forEach(id=>navIO.observe(document.getElementById(id)));
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); rvIO.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
 $$(".rv").forEach(el=>{ if(el.getBoundingClientRect().top<innerHeight) el.classList.add("in"); rvIO.observe(el); });
 
@@ -206,7 +206,7 @@ $$(".stat b").forEach(b=>cIO.observe(b));
 function goLink(u){ const a=document.createElement("a"); a.href=u; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); }
 const kd=$("#cmdk"), kin=$("#k-in"), kl=$("#k-list");
 if(!finePointer) $("#k-key").remove(); else if(!/Mac/.test(navigator.platform||navigator.userAgent)) $("#k-key").textContent="Ctrl K";
-const SECTIONS=[["About","about"],["What I build","build"],["Selected work","work"],["Try it","try"],["The path","path"],["Contact","contact"]];
+const SECTIONS=[["Selected work","work"],["About","about"],["What I build","build"],["Try it","try"],["The path","path"],["Contact","contact"]];
 const ITEMS=[
   ...SECTIONS.map(([n,id])=>({n,k:"section",go:()=>document.getElementById(id).scrollIntoView({behavior:reduce?"auto":"smooth"})})),
   ...REPOS.map(r=>({n:label(r),k:"project",s:head(r)+" "+r.tools.join(" "),go:()=>openRepo(r.name)})),
