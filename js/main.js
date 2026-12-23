@@ -19,8 +19,9 @@ let reduce = store.get("reduce") ? store.get("reduce")==="1" : matchMedia("(pref
 function applyMotion(){ document.body.classList.toggle("motion",!reduce); document.body.classList.toggle("no-motion",reduce); $("#btn-motion").setAttribute("aria-pressed",reduce); if(reduce) $$(".rv").forEach(e=>e.classList.add("in")); onScroll(); }
 $("#btn-motion").onclick=()=>{ reduce=!reduce; store.set("reduce",reduce?"1":"0"); applyMotion(); };
 
-function flowHTML(fl){ if(!fl) return ""; return `<div class="flow" aria-label="Input: ${esc(fl[0])}. AI: ${esc(fl[1])}. Result: ${esc(fl[2])}."><div class="st"><b>Input</b>${esc(fl[0])}</div><span class="ar" aria-hidden="true">→</span><div class="st ai"><b>AI</b>${esc(fl[1])}</div><span class="ar" aria-hidden="true">→</span><div class="st out"><b>Result</b>${esc(fl[2])}</div></div>`; }
-const flowOf = r => flowHTML((PLAIN[r.name]||{}).flow);
+const SHOT = n => `assets/shots/${n}.webp`;
+const cats = r => esc(r.cats.map(c=>CATS[c]).join(", "));
+const shotHTML = r => `<a class="shot" href="${r.homepage}" target="_blank" rel="noopener"><img src="${SHOT(r.name)}" width="1200" height="630" loading="lazy" decoding="async" alt="The ${esc(label(r))} page"></a>`;
 
 // marquee
 const top = REPOS.filter(r=>!r.cats.includes("early"));
@@ -29,34 +30,27 @@ $("#mq1").innerHTML = r1 + `<span class="dup" style="display:contents" aria-hidd
 
 // services
 const SERVICES = [
- ["Contract and document review","Reads long legal text, flags what matters, and quotes the exact line so you can check it.",["A German lease","Checks each clause against known court rulings","Flags, the law, and a fair rewrite"],["klausel-accel-berlin"]],
- ["Answers from your own documents","Search that finds the right page and cites it, and says “not in here” instead of guessing.",["A question about your docs","Finds and reranks the right passages","An answer with its source"],["rag-eval-harness","study-helper-agent"]],
- ["AI agents that use tools","Assistants that pick the right tool, call real APIs, and review code like a teammate.",["A pull request or a request","Chooses tools and reads the code","A review, or the answer from the API"],["Agentic-Code-Reviewer","github-mcp"]],
- ["Plain-English database questions","Ask in words, get the right query. If the question is vague, it asks first.",["“Who is our best member?”","Asks what “best” means, then writes SQL","The right answer, read-only"],["text2sql-clarification-engine"]],
- ["Private AI that stays on your machine","Speech, video and text analysed locally, so nothing leaves the laptop.",["A recording or a private file","Runs open models on your own machine","Feedback, with nothing uploaded"],["smart-speaking","privacy-first-llm-eval"]],
- ["Shipping it to production","Docker, databases, cloud and CI, so the thing actually runs for real users.",["Code on a laptop","Containers, database, cache, CI","A live app that costs little to run"],["bvg-late-note","bookmark-manager"]]
+ ["Contract and document review","Reads long legal text, flags what matters, and quotes the exact line so you can check it.",["klausel-accel-berlin"]],
+ ["Answers from your own documents","Search that finds the right page and cites it, and says “not in here” instead of guessing.",["rag-eval-harness","study-helper-agent"]],
+ ["AI agents that use tools","Assistants that pick the right tool, call real APIs, and review code like a teammate.",["Agentic-Code-Reviewer","github-mcp"]],
+ ["Plain-English database questions","Ask in words, get the right query. If the question is vague, it asks first.",["text2sql-clarification-engine"]],
+ ["Private AI that stays on your machine","Speech, video and text analysed locally, so nothing leaves the laptop.",["smart-speaking","privacy-first-llm-eval"]],
+ ["Shipping it to production","Docker, databases, cloud and CI, so the thing actually runs for real users.",["bvg-late-note","bookmark-manager"]]
 ];
-$("#svc").innerHTML = SERVICES.map((s,i)=>`<div class="svc-row rv"><div class="svc-t"><span class="n">${String(i+1).padStart(2,"0")}</span><h3>${esc(s[0])}</h3></div><div class="svc-d"><p>${esc(s[1])}</p><div class="used">${s[3].map(n=>`<button data-open="${n}">${esc(label(byName[n]))} →</button>`).join("")}</div></div>${flowHTML(s[2])}</div>`).join("");
+$("#svc").innerHTML = SERVICES.map(s=>`<div class="svc-row rv"><h3>${esc(s[0])}</h3><div class="svc-d"><p>${esc(s[1])}</p><div class="used">${s[2].map(n=>`<button data-open="${n}">${esc(label(byName[n]))}</button>`).join("")}</div></div></div>`).join("");
 
 // stacking cards
-const FEATURE = ["klausel-accel-berlin","bvg-late-note","Agentic-Code-Reviewer","github-mcp","rag-eval-harness","text2sql-clarification-engine"];
+const FEATURE = ["klausel-accel-berlin","bvg-late-note","Agentic-Code-Reviewer","github-mcp","rag-eval-harness","text2sql-clarification-engine","smart-speaking"];
 $("#stack").innerHTML = FEATURE.map((n,i)=>{ const r=byName[n]; return `<div class="sc-wrap" style="--i:${i}"><article class="sc" id="${slug(n)}">
-  <div class="sc-l"><div class="tag">${r.cats.map(c=>`<span>${esc(CATS[c])}</span>`).join("")}${r.homepage?`<span class="live">● live</span>`:""}</div>
-   <span class="sc-num">${String(i+1).padStart(2,"0")} / ${String(FEATURE.length).padStart(2,"0")}</span>
+  <div class="sc-l"><span class="k">${cats(r)}</span>
    <h3>${esc(label(r))}</h3><p class="head">${esc(head(r))}</p><p class="why">${esc(r.why)}</p>
-   <div class="acts"><button class="btn hot sm" data-open="${n}">Read the case study</button>${r.homepage?`<a class="btn line sm" href="${r.homepage}" target="_blank" rel="noopener">Live ↗</a>`:""}<a class="btn line sm" href="${GH+n}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
-  <div class="sc-r">${flowOf(r)}${vizHTML(r.viz)}</div></article></div>`; }).join("");
+   <div class="acts"><a class="btn hot sm" href="${r.homepage}" target="_blank" rel="noopener">Open the live site</a><button class="btn line sm" data-open="${n}">Read the case study</button><a class="btn line sm" href="${GH+n}" target="_blank" rel="noopener">Code</a></div></div>
+  <div class="sc-r">${shotHTML(r)}${vizHTML(r.viz)}</div></article></div>`; }).join("");
 
 // more builds grid
-const rest = REPOS.filter(r=>!FEATURE.includes(r.name)&&!r.cats.includes("early"));
-const early = REPOS.filter(r=>r.cats.includes("early"));
-$("#repo-count").textContent = `${TOTAL_PUBLIC} public repos on GitHub`;
-$("#grid").innerHTML = rest.map(r=>`<article class="card" id="${slug(r.name)}"><span class="k">${r.cats.map(c=>CATS[c]).join(" · ")}</span><h4>${esc(label(r))}</h4><p class="head">${esc(head(r))}</p>
-  <div class="row"><span class="meta">${esc(r.lang)} · ${fmt(r.pushed)}</span><button class="hood-btn" data-hood aria-expanded="false">under the hood</button></div>
-  <div class="hood" hidden>${stackOf(r).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-  <button class="open" aria-label="Open the case study for ${esc(label(r))}" data-open="${r.name}"></button></article>`).join("")
-  + `<article class="card early-card"><span class="k">${esc(CATS.early)}</span><h4>Where it started</h4><p class="head">Two small early programs: a game and a file server.</p>
-  <ul class="early-list">${early.map(r=>`<li id="${slug(r.name)}"><button data-open="${r.name}"><b>${esc(label(r))}</b><span>${esc(head(r))}</span></button></li>`).join("")}</ul></article>`;
+$("#grid").innerHTML = REPOS.filter(r=>!FEATURE.includes(r.name)).map(r=>`<article class="card" id="${slug(r.name)}">${shotHTML(r)}
+  <h4>${esc(label(r))}</h4><p class="head">${esc(head(r))}</p>
+  <div class="acts"><a class="btn hot sm" href="${r.homepage}" target="_blank" rel="noopener">Open it</a><button class="btn line sm" data-open="${r.name}">Case study</button></div></article>`).join("");
 
 // dialog
 function related(r){ return REPOS.filter(o=>o!==r).map(o=>({o,s:o.cats.filter(c=>r.cats.includes(c)).length*2+o.tools.filter(t=>r.tools.includes(t)&&t!=="Python").length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.o); }
@@ -64,20 +58,19 @@ const dlg=$("#dlg");
 function openRepo(name,push=true){
   const r=byName[name]; if(!r) return; const rel=related(r);
   $("#story").innerHTML=`<button class="close" aria-label="Close" id="dlg-close">✕</button>
-   <span class="k">${r.cats.map(c=>CATS[c]).join(" · ")}</span><h3 id="dlg-title">${esc(label(r))}</h3><p class="head">${esc(head(r))}</p>
-   ${flowOf(r)}
+   <span class="k">${cats(r)}</span><h3 id="dlg-title">${esc(label(r))}</h3><p class="head">${esc(head(r))}</p>
+   ${shotHTML(r)}
    <div class="cs">${r.problem?`<section><h4>The problem</h4><p>${esc(r.problem)}</p></section>`:""}${r.decisions?`<section><h4>What I decided</h4><ul>${r.decisions.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></section>`:""}${r.outcome?`<section><h4>${r.problem?"What happened":"What it does"}</h4><p>${esc(r.outcome)}</p></section>`:""}${r.limits?`<section><h4>What didn't work</h4><p>${esc(r.limits)}</p></section>`:""}</div>
    ${vizHTML(r.viz)}
-   ${r.extra?r.extra.map(x=>`<p style="margin-top:14px;color:var(--mute)"><b style="color:var(--amber)">${esc(x.name)} · ${esc(x.label)}:</b> ${esc(x.desc)} <a href="${x.href}" target="_blank" rel="noopener">${esc(x.link)} ↗</a></p>`).join(""):""}
-   <div class="acts">${r.homepage?`<a class="btn hot sm" href="${r.homepage}" target="_blank" rel="noopener">Open the live site ↗</a>`:""}<a class="btn ${r.homepage?"line":"hot"} sm" href="${GH+r.name}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn line sm" href="#contact" data-close>Talk to me about this</a><button class="btn line sm" data-share="${slug(r.name)}">Share</button></div>
+   ${r.extra?r.extra.map(x=>`<p style="margin-top:14px;color:var(--mute)"><b style="color:var(--amber)">${esc(x.name)}:</b> ${esc(x.desc)} <a href="${x.href}" target="_blank" rel="noopener">${esc(x.link)}</a></p>`).join(""):""}
+   <div class="acts">${r.homepage?`<a class="btn hot sm" href="${r.homepage}" target="_blank" rel="noopener">Open the live site</a>`:""}<a class="btn ${r.homepage?"line":"hot"} sm" href="${GH+r.name}" target="_blank" rel="noopener">View the code</a><a class="btn line sm" href="#contact" data-close>Talk to me about this</a><button class="btn line sm" data-share="${slug(r.name)}">Share</button></div>
    <details class="drawer"><summary>Under the hood</summary><div class="inner"><p>${esc(r.desc)}</p><dl><div><dt>Language</dt><dd>${esc(r.lang)}</dd></div><div><dt>Last update</dt><dd>${fmt(r.pushed)}</dd></div><div><dt>Stack</dt><dd>${esc(stackOf(r).join(", "))}</dd></div></dl>${r.topics?`<div class="tags">${r.topics.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}</div></details>
-   ${rel.length?`<div class="related"><span class="eyebrow">Related work</span><div>${rel.map(o=>`<button class="btn line sm" data-open="${o.name}">${esc(label(o))}</button>`).join("")}</div></div>`:""}`;
+   ${rel.length?`<div class="related"><b>Related work</b><div>${rel.map(o=>`<button class="btn line sm" data-open="${o.name}">${esc(label(o))}</button>`).join("")}</div></div>`:""}`;
   if(!dlg.open) dlg.showModal(); dlg.scrollTop=0; $("#dlg-close").onclick=()=>dlg.close(); if(push) setHash(slug(r.name));
 }
 dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
 dlg.addEventListener("close",()=>{ if(location.hash.startsWith("#p-")) setHash("work"); });
 document.addEventListener("click",e=>{
-  const h=e.target.closest("[data-hood]"); if(h){ const box=h.closest(".card").querySelector(".hood"); box.hidden=!box.hidden; h.setAttribute("aria-expanded",!box.hidden); return; }
   if(e.target.closest("[data-close]")) dlg.close();
   const o=e.target.closest("[data-open]"); if(o){ e.preventDefault(); openRepo(o.dataset.open); }
   const s=e.target.closest("[data-share]"); if(s) share(s.dataset.share);
@@ -126,17 +119,14 @@ if(finePointer) document.addEventListener("pointermove",e=>{ if(reduce||e.pointe
   c.style.setProperty("--mx",((nx+.5)*100).toFixed(1)+"%"); c.style.setProperty("--my",((ny+.5)*100).toFixed(1)+"%"); kick(); });
 document.addEventListener("pointerout",e=>{ const c=e.target.closest(".card"); if(c&&!c.contains(e.relatedTarget)&&tilt.has(c)){ const s=tilt.get(c); s.tx=0; s.ty=0; s.tl=0; kick(); } });
 
-// try it
-$("#presets").innerHTML = TRY.map((t,i)=>`<button class="preset" data-try="${i}" aria-pressed="false"><em>${esc(t.tag)}</em><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></button>`).join("");
-let runId=0;
-function runTry(i){ const t=TRY[i], my=++runId, sc=$("#screen"); $$(".preset").forEach(b=>b.setAttribute("aria-pressed",b.dataset.try==i));
-  sc.innerHTML=`<div class="bar3"><i></i><i></i><i></i><span>${esc(t.screen)}</span></div>`; let k=0;
-  const step=()=>{ if(my!==runId) return; sc.querySelector(".caret")?.remove(); if(k>=t.lines.length) return;
-    const [who,html]=t.lines[k++]; const p=document.createElement("p"); p.className="ln "+(who==="opt"?"":who); p.innerHTML=html; sc.appendChild(p);
-    if(k<t.lines.length){ const c=document.createElement("span"); c.className="caret"; c.setAttribute("aria-hidden","true"); sc.appendChild(c); }
-    setTimeout(step, reduce?0:(who==="you"?650:900)); };
-  step(); }
-$("#presets").addEventListener("click",e=>{ const b=e.target.closest("[data-try]"); if(b) runTry(+b.dataset.try); });
+// try it: the real demo pages, in a frame. On small screens the buttons are plain links instead.
+$("#presets").innerHTML = TRY.map(t=>`<a class="preset" href="${byName[t.name].homepage}" target="_blank" rel="noopener" data-try="${t.name}"><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></a>`).join("");
+const roomy = matchMedia("(min-width:981px)");
+function runTry(name){ const t=TRY.find(x=>x.name===name), f=document.createElement("iframe");
+  f.title=t.title; f.src=byName[name].homepage; $("#screen").replaceChildren(f);
+  $$(".preset").forEach(b=>b.dataset.try===name?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")); }
+$("#presets").addEventListener("click",e=>{ const b=e.target.closest("[data-try]"); if(!b||!roomy.matches||e.metaKey||e.ctrlKey) return; e.preventDefault(); runTry(b.dataset.try); });
+new IntersectionObserver((es,io)=>{ if(es.some(e=>e.isIntersecting)&&roomy.matches){ io.disconnect(); runTry(TRY[0].name); } },{rootMargin:"300px"}).observe($("#try"));
 
 // copy, share, routing
 function setHash(h){ try{ history.replaceState(null,"","#"+h) }catch(e){ location.hash=h } }
@@ -151,7 +141,7 @@ addEventListener("hashchange",route);
 
 // ---------- interaction layer ----------
 // spotlight surfaces
-$$(".sc,.step,.stat,.preset").forEach(el=>el.classList.add("spot"));
+$$(".sc,.step,.stat").forEach(el=>el.classList.add("spot"));
 document.addEventListener("pointermove",e=>{ const el=e.target.closest&&e.target.closest(".spot"); if(!el) return; const b=el.getBoundingClientRect();
   el.style.setProperty("--mx",(e.clientX-b.left)+"px"); el.style.setProperty("--my",(e.clientY-b.top)+"px"); },{passive:true});
 
@@ -168,7 +158,7 @@ const heroOrb=$(".hero .orb");
 })();
 
 // talk to the photo
-const LINES=["Hi, I'm Abdul 👋","I build LLM systems, and the evals that prove they work.","Six months shipping production systems at Think3DDD.","Building full-time in Berlin right now.",finePointer?"Press / to jump anywhere on this page.":"Tap search up top to jump anywhere.","Looking for an AI Engineering Werkstudent role. Say hi below!"];
+const LINES=["Hi, I'm Abdul","I build LLM systems, and the evals that prove they work.","Six months shipping production systems at Think3DDD.","Building full-time in Berlin right now.",finePointer?"Press / to jump anywhere on this page.":"Tap search up top to jump anywhere.","Looking for an AI Engineering Werkstudent role. Say hi below!"];
 let li=0; const me=$("#me"), bub=$("#bubble");
 function talk(){ li=(li+1)%LINES.length; bub.classList.add("pop"); me.classList.add("boop");
   setTimeout(()=>{ bub.textContent=LINES[li]; bub.classList.remove("pop"); me.classList.remove("boop"); },reduce?0:180); }
@@ -242,7 +232,7 @@ function openCV(){ [dlg,maild].forEach(d=>d.open&&d.close()); cvd.showModal(); c
 function openMail(){ [dlg,cvd].forEach(d=>d.open&&d.close()); maild.showModal(); }
 [cvd,maild].forEach(d=>d.addEventListener("click",e=>{ if(e.target===d||e.target.closest("[data-x]")) d.close(); }));
 document.addEventListener("click",e=>{ if(e.target.closest("[data-cv]")){ e.preventDefault(); openCV(); } else if(e.target.closest("[data-mail]")){ e.preventDefault(); openMail(); } else if(e.target.closest("[data-copymail]")) copy("abdul.muhaimin.khan.official@gmail.com","Email copied"); });
-applyMotion(); runTry(0); route();
+applyMotion(); route();
 
 })();
 
