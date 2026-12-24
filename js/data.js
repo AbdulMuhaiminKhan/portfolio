@@ -136,8 +136,10 @@ const PLAIN = {
 };
 // Shown running inside the page: these are the real demos, not recordings.
 const TRY = [
+ {name:"privacy-first-llm-eval", title:"Sit an exam against AI", sub:"Ten questions, one handbook, three models to beat."},
+ {name:"Agentic-Code-Reviewer", title:"Scan some Python code", sub:"Paste your own, or use the example. It marks the risky lines."},
+ {name:"rag-eval-harness", title:"Search the Kubernetes docs", sub:"Ask anything, then switch how it searches and watch the answer move."},
+ {name:"github-mcp", title:"Ask GitHub a question", sub:"The six tools an AI gets, on any public project."},
  {name:"text2sql-clarification-engine", title:"Ask a vague question", sub:"One question, three right answers. Pick what you meant."},
- {name:"Agentic-Code-Reviewer", title:"Spot the bug first", sub:"Click the bad line, then see if the AI found it too."},
- {name:"bvg-late-note", title:"Find a late train", sub:"Live departures from BVG, with the excuse already written."},
- {name:"study-helper-agent", title:"Search some lecture notes", sub:"It finds the passage by meaning. Paste your own notes if you like."}
+ {name:"bvg-late-note", title:"Find a late train", sub:"Live departures from BVG, with the excuse already written."}
 ];
