@@ -13,7 +13,7 @@ Thirteen projects, and every one has a page you can open and try in the browser.
 | | |
 |---|---|
 | ![Project cards with a screenshot and results](docs/work.jpg) | ![Six real demos to try, one running inside the page](docs/build.jpg) |
-| **Selected work**: seven case studies, each with a screenshot, its results and a link to the live site | **Try one here**: four of the real demos run inside the page (on a phone they open on their own) |
+| **Selected work**: seven case studies, each with a screenshot, its results and a link to the live site | **Try one here**: six of the real demos run inside the page (on a phone they open on their own) |
 | ![Search box listing the projects](docs/search.jpg) | <img src="docs/mobile.jpg" alt="The site on a phone" width="55%"> |
 | **Search**: Ctrl K or ⌘K jumps to any project | **Phone**: every section reflows and the heavy effects switch off on touch |
 
